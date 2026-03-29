@@ -18,7 +18,6 @@ sb-service/
 ├── examples/
 │   ├── client_example.py
 │   ├── fetch_title.py
-│   └── snapshots/          # Created by fetch_title.py
 └── src/
     └── sb_service/
         ├── __init__.py
