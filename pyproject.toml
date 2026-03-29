@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sb-service"
+version = "2.0.0"
+description = "SeleniumBase CDP Manager — FastAPI service that spawns browser subprocesses and exposes CDP endpoints"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["seleniumbase", "cdp", "chrome-devtools-protocol", "fastapi", "browser-automation"]
+dependencies = [
+    "seleniumbase>=4.29.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "httpx>=0.28.1",
+    "playwright>=1.40.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+# Start FastAPI server
+sb-cdp-serve = "sb_service.app:_serve"
+# Start worker only (normally unnecessary because Manager starts workers automatically)
+sb-cdp-worker = "sb_service.worker:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sb_service"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/",
+    "examples/",
+    "pyproject.toml",
+    "README.md",
+    ".env.example",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
